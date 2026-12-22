@@ -25,7 +25,7 @@ So I needed three things: a replay buffer with a hotkey, somewhere to put clips 
 **2. Making it fit my workflow.** Vice stops at "clip saved". Everything after that is mine:
 
 - a native **Dolphin right-click action** that sends a clip through the pipeline,
-- my **own secondary domain** (`clips.ahsoorah.fyi`) instead of a temporary tunnel or another website's URL,
+- my **own secondary domain** (`clips.asura.boo`) instead of a temporary tunnel or another website's URL,
 - **Cloudflare R2** for storage, which has no egress fees,
 - a **Cloudflare Worker** that turns a clean link into a Discord embed,
 - and an automatic **Proton Drive** backup of every video (because I have a subscription for the full Proton ecosystem and use it daily).
@@ -34,7 +34,7 @@ So I needed three things: a replay buffer with a hotkey, somewhere to put clips 
 
 **4. Giving back.** While customizing the Discord Rich Presence and application detection, I found improvements that belonged upstream, wrote them up, and sent them to the maintainer. Two were merged (see [Upstream contributions](#upstream-contributions)).
 
-**5. A front end for the clips.** I built [manager.ahsoorah.fyi](https://manager.ahsoorah.fyi), a web interface to browse, rename and delete everything in the bucket. It is locked by a password and lives in its own repository, `flare-manager`, and talks to the Worker's API.
+**5. A front end for the clips.** I built [manager.asura.boo](https://manager.asura.boo), a web interface to browse, rename and delete everything in the bucket. It is locked by a password and lives in its own repository, `flare-manager`, and talks to the Worker's API.
 
 ## How it works
 
@@ -48,7 +48,7 @@ So I needed three things: a replay buffer with a hotkey, somewhere to put clips 
  flare-upload
    1. move the clip into a local archive, with a random 6-char hash
    2. upload it to a Cloudflare R2 bucket
-   3. automatically copy https://clips.ahsoorah.fyi/<name> to the clipboard
+   3. automatically copy https://clips.asura.boo/<name> to the clipboard
    4. back the file up to Proton Drive
         |
         v
@@ -112,10 +112,10 @@ The maintainer set clear requirements on both (naming, settings, no silent failu
 | A replay buffer with a hotkey | Vice, on Linux |
 | Clips of any size, shareable by link | R2 storage, no size limit, no egress fees |
 | A link that previews in Discord | A Worker that serves Open Graph video embeds |
-| My own domain, not a temporary URL | `clips.ahsoorah.fyi` |
+| My own domain, not a temporary URL | `clips.asura.boo` |
 | One action to publish a clip | A right-click in Dolphin |
 | A backup | Every clip also goes to Proton Drive |
-| A way to browse and manage clips | `manager.ahsoorah.fyi` (repo: `flare-manager`) |
+| A way to browse and manage clips | `manager.asura.boo` (repo: `flare-manager`) |
 | Not carrying a fork forever | Config plus a rebrand script, and my changes merged upstream |
 
 ## Repo layout
